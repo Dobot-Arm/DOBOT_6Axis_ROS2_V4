@@ -289,7 +289,7 @@ sudo lsof -i :30004
 ```bash
 # Set according to your actual robot model, e.g.:
 export DOBOT_TYPE=cr10
-# Available models: cr3 cr5 cr7 cr10 cr10af cr12 cr16 cr20 cr30h me6 nova2 nova5
+# Available models: cr3 cr3af cr5 cr5af cr6al cr7 cr7ht cr10 cr10af cr12 cr12ht cr16 cr20 cr20af cr30h me6 nova2 nova2s nova5 pulsa7 pulsa12
 
 # Persist to bashrc
 echo "export DOBOT_TYPE=cr10" >> ~/.bashrc

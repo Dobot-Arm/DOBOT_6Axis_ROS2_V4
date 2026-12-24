@@ -15,7 +15,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/base_link.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -49,7 +49,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/Link1.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -64,7 +64,7 @@
         <parent link="base_link" />
         <child link="Link1" />
         <axis xyz="0 0 1" />
-        <limit lower="-6.27" upper="6.27" effort="300" velocity="300" />
+        <limit lower="-6.27" upper="6.27" effort="300" velocity="2.36" />
     </joint>
     <link name="Link2">
         
@@ -80,7 +80,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/Link2.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -95,7 +95,7 @@
         <parent link="Link1" />
         <child link="Link2" />
         <axis xyz="0 0 1" />
-        <limit lower="-2.356" upper="2.356" effort="300" velocity="300" />
+        <limit lower="-2.356" upper="2.356" effort="300" velocity="2.36" />
     </joint>
     <link name="Link3">
         
@@ -111,7 +111,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/Link3.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -126,7 +126,7 @@
         <parent link="Link2" />
         <child link="Link3" />
         <axis xyz="0 0 1" />
-        <limit lower="-2.6878" upper="2.6878" effort="300" velocity="300" />
+        <limit lower="-2.6878" upper="2.6878" effort="300" velocity="2.36" />
     </joint>
     <link name="Link4">
         
@@ -142,7 +142,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/Link4.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -157,7 +157,7 @@
         <parent link="Link3" />
         <child link="Link4" />
         <axis xyz="0 0 1" />
-        <limit lower="-2.7925" upper="2.7925" effort="300" velocity="300" />
+        <limit lower="-2.7925" upper="2.7925" effort="300" velocity="2.36" />
     </joint>
     <link name="Link5">
         
@@ -173,7 +173,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/Link5.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -188,7 +188,7 @@
         <parent link="Link4" />
         <child link="Link5" />
         <axis xyz="0 0 1" />
-        <limit lower="-3.0194" upper="3.0194" effort="300" velocity="300" />
+        <limit lower="-3.0194" upper="3.0194" effort="300" velocity="2.36" />
     </joint>
     <link name="Link6">
         
@@ -204,7 +204,7 @@
                 <mesh filename="file://$(find cra_description)/meshes/me6/Link6.STL" />
             </geometry>
             <material name="">
-                <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+                <color rgba="1 1 1 1" />
             </material>
         </visual>
         <collision>
@@ -219,7 +219,7 @@
         <parent link="Link5" />
         <child link="Link6" />
         <axis xyz="0 0 1" />
-        <limit lower="-6.27" upper="6.27" effort="300" velocity="300" />
+        <limit lower="-6.27" upper="6.27" effort="300" velocity="2.36" />
     </joint>
 
 <gazebo reference="base_link">

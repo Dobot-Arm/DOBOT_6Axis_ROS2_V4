@@ -72,17 +72,26 @@ The project uses the `DOBOT_TYPE` environment variable to select between differe
 | DOBOT_TYPE  | Robot Model |
 | ----------- | ----------- |
 | `cr3`       | CR3         |
+| `cr3af`     | CR3AF       |
 | `cr5`       | CR5 (default) |
+| `cr5af`     | CR5AF       |
+| `cr6al`     | CR6AL       |
 | `cr7`       | CR7         |
+| `cr7ht`     | CR7HT       |
 | `cr10`      | CR10        |
 | `cr10af`    | CR10AF      |
 | `cr12`      | CR12        |
+| `cr12ht`    | CR12HT      |
 | `cr16`      | CR16        |
 | `cr20`      | CR20        |
+| `cr20af`    | CR20AF      |
 | `cr30h`     | CR30H       |
 | `me6`       | E6 / ME6    |
 | `nova2`     | Nova2       |
+| `nova2s`    | Nova2S      |
 | `nova5`     | Nova5       |
+| `pulsa7`    | PULSA 7     |
+| `pulsa12`   | PULSA 12    |
 
 Set the environment variable in your terminal (example for CR5):
 
@@ -197,17 +206,26 @@ DOBOT_6Axis_ROS2_V4/
 ├── dobot_msgs_v4/           # ROS2 msg/srv definitions (2 msg + ~124 srv)
 ├── servo_action/            # Joint trajectory action client demo
 ├── cr3_moveit/              # CR3 MoveIt config (URDF/SRDF/YAML/launch)
+├── cr3af_moveit/            # CR3AF MoveIt config
 ├── cr5_moveit/              # CR5 MoveIt config
+├── cr5af_moveit/            # CR5AF MoveIt config
+├── cr6al_moveit/            # CR6AL MoveIt config
 ├── cr7_moveit/              # CR7 MoveIt config
+├── cr7ht_moveit/            # CR7HT MoveIt config
 ├── cr10_moveit/             # CR10 MoveIt config
 ├── cr10af_moveit/           # CR10AF MoveIt config
 ├── cr12_moveit/             # CR12 MoveIt config
+├── cr12ht_moveit/           # CR12HT MoveIt config
 ├── cr16_moveit/             # CR16 MoveIt config
 ├── cr20_moveit/             # CR20 MoveIt config
+├── cr20af_moveit/           # CR20AF MoveIt config
 ├── cr30h_moveit/            # CR30H MoveIt config
 ├── me6_moveit/              # E6/ME6 MoveIt config
 ├── nova2_moveit/            # Nova2 MoveIt config
+├── nova2s_moveit/           # Nova2S MoveIt config
 ├── nova5_moveit/            # Nova5 MoveIt config
+├── pulsa7_moveit/           # PULSA 7 MoveIt config
+├── pulsa12_moveit/          # PULSA 12 MoveIt config
 ├── cra_description/         # Xacro + meshes for Gazebo simulation
 ├── misc/                    # FK.py, TF.py helpers + TCP/IP protocol PDF
 ├── docs/                    # Installation guides (INSTALL_JAZZY.md)
@@ -220,7 +238,7 @@ DOBOT_6Axis_ROS2_V4/
 ### Package Dependencies
 
 ```
-dobot_rviz ──(URDF/meshes)──▶ *_moveit (12 pkgs) ──▶ dobot_moveit
+dobot_rviz ──(URDF/meshes)──▶ *_moveit (21 pkgs) ──▶ dobot_moveit
 cra_description ──(xacro)──▶ dobot_gazebo
 dobot_msgs_v4 ──(msg/srv)──▶ dobot_bringup_v4, dobot_moveit, dobot_demo, servo_action
 ```
@@ -260,10 +278,21 @@ For multi-robot setups, increase `robot_number` and add entries to `node_info`; 
 
 | Series | Models |
 |--------|--------|
-| CR Series | CR3, CR5, CR7, CR10, CR12, CR16, CR20, CR30H |
-| CRAF Series | CR10AF |
+| CR Series | CR3, CR5, CR6AL, CR7, CR10, CR12, CR16, CR20, CR30H |
+| CRH Series | CR7HT, CR12HT |
+| CRAF Series | CR3AF, CR5AF, CR10AF, CR20AF |
+| PULSA Series | PULSA 7, PULSA 12 |
 | E Series | E6 / ME6 |
-| Nova Series | Nova2, Nova5 |
+| Nova Series | Nova2, Nova2S, Nova5 |
+
+### New Model Notes
+
+- `cr3af`, `cr5af`, `cr20af`, `cr6al`, and `nova2s` were migrated from the 22.04 `dobot_rviz` URDF/mesh set. Their Jazzy RViz, Gazebo, and MoveIt configurations are included.
+- `cr7ht` and `cr12ht` were normalized from the pre-migration `CR7HT_URDF.zip` and `CR12HT_URDF.zip`; `pulsa7` and `pulsa12` come from the pre-migration PULSA exports. Exported `J1`–`J6` names were normalized to `Link1`–`Link6` / `joint1`–`joint6`, and `dummy_link` / `dummy_joint` were added.
+- PULSA ranges and maximum speeds come from the `Pulsa系列产品规格参数.xlsx` supplied for the migration; CR7HT / CR12HT ranges and speeds were completed from the CRH specification; Nova2S uses the 135°/s maximum joint speed. Placeholder `effort` values do not represent rated manufacturer torque.
+- Every new model has `dobot_rviz/urdf/<model>_robot.urdf`, `cra_description/urdf/<model>_robot.xacro`, and a `<model>_moveit` package; select it with `DOBOT_TYPE=<model>`.
+- On 2026-12-18, all 29 packages were built with `colcon build --symlink-install` on Ubuntu 24.04 + ROS2 Jazzy. All 9 new models passed RViz startup, MoveIt virtual planning/execution, Gazebo controller and trajectory execution, and combined Gazebo + MoveIt planning/execution. All 12 existing models also passed `sim.launch.py` regression.
+- Fixed the MoveIt OMPL `projection_evaluator` syntax to `joints(joint1,joint2)` for Jazzy, and marked `dobot_gazebo/controller_loader.py` executable so `ros2 run` can find it with `--symlink-install`.
 
 ---
 

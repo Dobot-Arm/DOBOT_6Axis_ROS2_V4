@@ -72,17 +72,26 @@ source install/local_setup.sh
 | DOBOT_TYPE  | 对应机器人型号 |
 | ----------- | -------------- |
 | `cr3`       | CR3            |
+| `cr3af`     | CR3AF          |
 | `cr5`       | CR5（默认）    |
+| `cr5af`     | CR5AF          |
+| `cr6al`     | CR6AL          |
 | `cr7`       | CR7            |
+| `cr7ht`     | CR7HT          |
 | `cr10`      | CR10           |
 | `cr10af`    | CR10AF         |
 | `cr12`      | CR12           |
+| `cr12ht`    | CR12HT         |
 | `cr16`      | CR16           |
 | `cr20`      | CR20           |
+| `cr20af`    | CR20AF         |
 | `cr30h`     | CR30H          |
 | `me6`       | E6 / ME6       |
 | `nova2`     | Nova2          |
+| `nova2s`    | Nova2S         |
 | `nova5`     | Nova5          |
+| `pulsa7`    | PULSA 7        |
+| `pulsa12`   | PULSA 12       |
 
 在终端中设置环境变量（以 CR5 为例）：
 
@@ -197,17 +206,26 @@ DOBOT_6Axis_ROS2_V4/
 ├── dobot_msgs_v4/           # ROS2 msg/srv 定义（2 msg + ~124 srv）
 ├── servo_action/            # 关节轨迹 action client 演示
 ├── cr3_moveit/              # CR3 MoveIt 配置（URDF/SRDF/YAML/launch）
+├── cr3af_moveit/            # CR3AF MoveIt 配置
 ├── cr5_moveit/              # CR5 MoveIt 配置
+├── cr5af_moveit/            # CR5AF MoveIt 配置
+├── cr6al_moveit/            # CR6AL MoveIt 配置
 ├── cr7_moveit/              # CR7 MoveIt 配置
+├── cr7ht_moveit/            # CR7HT MoveIt 配置
 ├── cr10_moveit/             # CR10 MoveIt 配置
 ├── cr10af_moveit/           # CR10AF MoveIt 配置
 ├── cr12_moveit/             # CR12 MoveIt 配置
+├── cr12ht_moveit/           # CR12HT MoveIt 配置
 ├── cr16_moveit/             # CR16 MoveIt 配置
 ├── cr20_moveit/             # CR20 MoveIt 配置
+├── cr20af_moveit/           # CR20AF MoveIt 配置
 ├── cr30h_moveit/            # CR30H MoveIt 配置
 ├── me6_moveit/              # E6/ME6 MoveIt 配置
 ├── nova2_moveit/            # Nova2 MoveIt 配置
+├── nova2s_moveit/           # Nova2S MoveIt 配置
 ├── nova5_moveit/            # Nova5 MoveIt 配置
+├── pulsa7_moveit/           # PULSA 7 MoveIt 配置
+├── pulsa12_moveit/          # PULSA 12 MoveIt 配置
 ├── cra_description/         # Gazebo 仿真用 Xacro + meshes
 ├── misc/                    # FK.py、TF.py 辅助脚本 + TCP/IP 协议 PDF
 ├── docs/                    # 安装指南（INSTALL_JAZZY.md）
@@ -220,7 +238,7 @@ DOBOT_6Axis_ROS2_V4/
 ### 包依赖关系
 
 ```
-dobot_rviz ──(URDF/meshes)──▶ *_moveit (12 个包) ──▶ dobot_moveit
+dobot_rviz ──(URDF/meshes)──▶ *_moveit (21 个包) ──▶ dobot_moveit
 cra_description ──(xacro)──▶ dobot_gazebo
 dobot_msgs_v4 ──(msg/srv)──▶ dobot_bringup_v4, dobot_moveit, dobot_demo, servo_action
 ```
@@ -258,12 +276,23 @@ dobot_msgs_v4 ──(msg/srv)──▶ dobot_bringup_v4, dobot_moveit, dobot_dem
 
 ## 支持型号
 
-| 系列      | 型号                                         |
-| --------- | -------------------------------------------- |
-| CR 系列   | CR3、CR5、CR7、CR10、CR12、CR16、CR20、CR30H |
-| CRAF 系列 | CR10AF                                       |
-| E 系列    | E6 / ME6                                     |
-| Nova 系列 | Nova2、Nova5                                 |
+| 系列      | 型号                                                           |
+| --------- | -------------------------------------------------------------- |
+| CR 系列   | CR3、CR5、CR6AL、CR7、CR10、CR12、CR16、CR20、CR30H            |
+| CRH 系列  | CR7HT、CR12HT                                                  |
+| CRAF 系列 | CR3AF、CR5AF、CR10AF、CR20AF                                   |
+| PULSA 系列 | PULSA 7、PULSA 12                                             |
+| E 系列    | E6 / ME6                                                       |
+| Nova 系列 | Nova2、Nova2S、Nova5                                           |
+
+### 新增机型适配说明
+
+- `cr3af`、`cr5af`、`cr20af`、`cr6al`、`nova2s` 从 22.04 的 `dobot_rviz` URDF/mesh 迁移，并补齐 Jazzy 下的 RViz、Gazebo 和 MoveIt 配置。
+- `cr7ht`、`cr12ht` 由迁移前的 `CR7HT_URDF.zip`、`CR12HT_URDF.zip` 归一化；`pulsa7`、`pulsa12` 来自迁移前的 PULSA 导出。原始导出的 `J1`～`J6` 已统一为项目约定的 `Link1`～`Link6` / `joint1`～`joint6`，并增加 `dummy_link` 及 `dummy_joint`。
+- PULSA 7 / PULSA 12 的关节范围、最大速度来自迁移时提供的《Pulsa系列产品规格参数.xlsx》；CR7HT / CR12HT 的关节范围和最大速度按 CRH 规格补齐；Nova2S 的最大关节速度按 135°/s 补齐。URDF 中用于占位的 `effort` 值不代表厂家额定转矩。
+- 所有新增机型均提供 `dobot_rviz/urdf/<机型>_robot.urdf`、`cra_description/urdf/<机型>_robot.xacro` 和 `<机型>_moveit` 包，可用 `DOBOT_TYPE=<机型>` 启动。
+- 2026-12-18 已在 Ubuntu 24.04 + ROS2 Jazzy 上完成 `colcon build --symlink-install`（29 个包）：9 个新机型均通过 RViz 启动、MoveIt 虚拟规划/执行、Gazebo 控制器与轨迹执行、Gazebo + MoveIt 联动规划/执行；原有 12 个机型也通过 `sim.launch.py` 联动回归。
+- 同步修正了 MoveIt OMPL 的 `projection_evaluator` 为 Jazzy 接受的 `joints(joint1,joint2)` 语法，并补上 `dobot_gazebo/controller_loader.py` 的可执行权限，避免 `--symlink-install` 构建下 `ros2 run` 找不到该节点。
 
 ---
 

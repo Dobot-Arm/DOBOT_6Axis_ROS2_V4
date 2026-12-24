@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot
-  name="cr30h_robot">  <link
+  name="cr30h_robot">
+  <link name="dummy_link" /><link
     name="base_link">
     <inertial>
       <origin
@@ -39,7 +40,14 @@
           filename="package://dobot_rviz/meshes/cr30h/base_link.STL" />
       </geometry>
     </collision>
-  </link>  <link
+  </link>
+
+  <joint name="dummy_joint" type="fixed">
+      <parent link="dummy_link" />
+      <child  link="base_link" />
+    </joint>
+
+  <link
     name="Link1">
     <inertial>
       <origin
@@ -94,8 +102,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.14" />
   </joint>
   <link
     name="Link2">
@@ -152,8 +160,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.14" />
   </joint>
   <link
     name="Link3">
@@ -210,8 +218,8 @@
     <limit
       lower="-2.79"
       upper="2.79"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
   <link
     name="Link4">
@@ -268,8 +276,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
   <link
     name="Link5">
@@ -326,8 +334,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
   <link
     name="Link6">
@@ -384,7 +392,7 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
 </robot>

@@ -223,7 +223,7 @@
       lower="-2.7925"
       upper="2.7925"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link
     name="Link4">
@@ -281,7 +281,7 @@
       lower="-6.2831"
       upper="6.2831"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link
     name="Link5">
@@ -339,7 +339,7 @@
       lower="-6.2831"
       upper="6.2831"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link
     name="Link6">
@@ -397,7 +397,7 @@
       lower="-6.2831"
       upper="6.2831"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link name="tool0"/>
   <joint name="tool_joint" type="fixed">
@@ -409,27 +409,27 @@
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo>
-    <gazebo reference="J1">
+<gazebo reference="Link1">
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo>
-    <gazebo reference="J2">
+<gazebo reference="Link2">
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo>
-    <gazebo reference="J3">
+<gazebo reference="Link3">
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo>
-    <gazebo reference="J4">
+<gazebo reference="Link4">
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo>
-    <gazebo reference="J5">
+<gazebo reference="Link5">
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo>
-    <gazebo reference="J6">
+<gazebo reference="Link6">
         <gravity>false</gravity>
         <selfCollide>true</selfCollide>
     </gazebo> 

@@ -19,7 +19,7 @@ cr10af_group:
   simplify_solutions: true
   simplify_fraction: 0.3
   interpolation_fraction: 0.1
-  projection_evaluator: joint(joint1,joint2)
+  projection_evaluator: joints(joint1,joint2)
   planner_configs:
     - SBL
     - EST

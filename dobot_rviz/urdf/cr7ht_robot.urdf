@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot name="cr7ht_robot">
+  <link name="dummy_link"/>
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy_link"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="3.89839025109777E-06 0.000537777604504609 0.0488910638720525" rpy="0 0 0"/>
+      <mass value="0.834509224198095"/>
+      <inertia ixx="0.0013081194221414" ixy="1.61329556232919E-08" ixz="-1.37221797446835E-07" iyy="0.00130506514884739" iyz="-3.0332466976076E-06" izz="0.00167251427185244"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/base_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.631372549019608 0.686274509803922 0.749019607843137 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/base_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link1">
+    <inertial>
+      <origin xyz="7.84060506394186E-07 0.012935966492659 0.0329032923070079" rpy="0 0 0"/>
+      <mass value="0.287736359536984"/>
+      <inertia ixx="0.000230168481687861" ixy="-2.874966800757E-09" ixz="4.69715467493377E-09" iyy="0.000252609287785441" iyz="-6.22377805587599E-05" izz="0.000362038757011324"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J1.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0 0.2023" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="Link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="4.01425728"/>
+  </joint>
+  <link name="Link2">
+    <inertial>
+      <origin xyz="-0.194979609147222 2.95073532209464E-05 0.174911382455688" rpy="0 0 0"/>
+      <mass value="5.91772667002132"/>
+      <inertia ixx="0.0148984340545325" ixy="-3.49406986942643E-05" ixz="0.00251460291842231" iyy="0.16162119956465" iyz="-1.05202656789969E-05" izz="0.156006174788827"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J2.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 1.5708 0"/>
+    <parent link="Link1"/>
+    <child link="Link2"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="4.01425728"/>
+  </joint>
+  <link name="Link3">
+    <inertial>
+      <origin xyz="-0.1710007590874 0.000706169278843995 0.0208996743109307" rpy="0 0 0"/>
+      <mass value="2.81945810277854"/>
+      <inertia ixx="0.00343824873730983" ixy="-5.97038938282677E-05" ixz="0.00197219991080997" iyy="0.063683758898401" iyz="-3.58257858984933E-06" izz="0.0631035243246487"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J3.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J3.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin xyz="-0.3983 0 0" rpy="0 0 0"/>
+    <parent link="Link2"/>
+    <child link="Link3"/>
+    <axis xyz="0 -0.0032202 0.99999"/>
+    <limit lower="-2.844886681" upper="2.844886681" effort="300" velocity="4.01425728"/>
+  </joint>
+  <link name="Link4">
+    <inertial>
+      <origin xyz="-0.000512766128514796 -0.00192643297001349 -0.00664792035961217" rpy="0 0 0"/>
+      <mass value="0.68153951355872"/>
+      <inertia ixx="0.0011874475739177" ixy="4.28356583249164E-07" ixz="3.15314001014749E-07" iyy="0.000631739382944861" iyz="-2.0016135219649E-05" izz="0.00108782633501543"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J4.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J4.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin xyz="-0.3747 0 0.14335" rpy="0 0 -1.5708"/>
+    <parent link="Link3"/>
+    <child link="Link4"/>
+    <axis xyz="-0.0032202 0 -0.99999"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="5.235987756"/>
+  </joint>
+  <link name="Link5">
+    <inertial>
+      <origin xyz="-0.000588410086032337 0.00224246818527449 -0.00661801733536982" rpy="0 0 0"/>
+      <mass value="0.684703399026148"/>
+      <inertia ixx="0.00120379247751711" ixy="1.81305596721439E-06" ixz="-3.07580299963593E-08" iyy="0.000634918300029951" iyz="2.1445867248105E-05" izz="0.00110403318732187"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J5.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J5.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0 -0.127 0" rpy="1.5708 0 0"/>
+    <parent link="Link4"/>
+    <child link="Link5"/>
+    <axis xyz="-0.00088529 0 1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="5.235987756"/>
+  </joint>
+  <link name="Link6">
+    <inertial>
+      <origin xyz="-0.000296450526252674 0.000337421139428695 -0.026947116245597" rpy="0 0 0"/>
+      <mass value="0.217716294787706"/>
+      <inertia ixx="0.000121836017000647" ixy="-1.54250852874134E-09" ixz="-1.16985890865669E-07" iyy="0.000120010971832276" iyz="-3.31682959527946E-07" izz="0.000158279426467122"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J6.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_rviz/meshes/cr7ht/J6.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0 0.1217 0" rpy="-1.5708 0 0"/>
+    <parent link="Link5"/>
+    <child link="Link6"/>
+    <axis xyz="-0.0032202 0 -0.99999"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="7.853981634"/>
+  </joint>
+</robot>

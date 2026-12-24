@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="cr12ht_robot">
+  <link name="world"/>
+  <joint name="world_joint" type="fixed">
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="dummy_link"/>
+  </joint>
+  <link name="dummy_link"/>
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy_link"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-4.82070455526969E-07 0.00244793942380118 0.0437930891182958" rpy="0 0 0"/>
+      <mass value="2.16631695137286"/>
+      <inertia ixx="0.00624863274692101" ixy="3.28545143550258E-08" ixz="-1.77813941121498E-08" iyy="0.00583786209699971" iyz="-1.47556323589476E-05" izz="0.00804000321369545"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/base_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/base_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link1">
+    <inertial>
+      <origin xyz="-7.51875427382842E-10 -0.0131032076950287 -0.0253173791087203" rpy="0 0 0"/>
+      <mass value="3.49524003542317"/>
+      <inertia ixx="0.0154529623876085" ixy="1.53850804926846E-08" ixz="-7.79425171171649E-08" iyy="0.013827407643148" iyz="-0.00123614348554355" izz="0.0110377866027975"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J1.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0 0.221" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="Link1"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="4.01425728"/>
+  </joint>
+  <link name="Link2">
+    <inertial>
+      <origin xyz="-0.288396287224703 -1.31771305333066E-05 0.199937845509371" rpy="0 0 0"/>
+      <mass value="11.7906918358735"/>
+      <inertia ixx="0.0347277441151357" ixy="5.60797397020595E-05" ixz="-0.00420513947209087" iyy="0.711240843780582" iyz="1.01460689857344E-05" izz="0.702410319200885"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J2.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 1.5708 0"/>
+    <parent link="Link1"/>
+    <child link="Link2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="4.01425728"/>
+  </joint>
+  <link name="Link3">
+    <inertial>
+      <origin xyz="-0.259190373090202 -0.000324183429629764 0.03714432772043" rpy="0 0 0"/>
+      <mass value="4.24632581771262"/>
+      <inertia ixx="0.00556265499130535" ixy="0.000246921610901995" ixz="0.000973586285580293" iyy="0.177830239845781" iyz="3.61416303270835E-06" izz="0.176844466963492"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J3.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J3.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin xyz="-0.666 0 0" rpy="0 0 0"/>
+    <parent link="Link2"/>
+    <child link="Link3"/>
+    <axis xyz="0 0.002407 1"/>
+    <limit lower="-2.844886681" upper="2.844886681" effort="300" velocity="4.01425728"/>
+  </joint>
+  <link name="Link4">
+    <inertial>
+      <origin xyz="0.000460549097203878 -0.0124648617088199 -0.00682893812866636" rpy="0 0 0"/>
+      <mass value="0.878443516953707"/>
+      <inertia ixx="0.00181821525045851" ixy="1.79737146191926E-07" ixz="-2.92280995240588E-07" iyy="0.000937702418116515" iyz="-8.34203014048295E-05" izz="0.00167592830779168"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J4.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J4.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin xyz="-0.5435 0 0.17127" rpy="0 0 -1.5694"/>
+    <parent link="Link3"/>
+    <child link="Link4"/>
+    <axis xyz="-0.0020403 0 1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="5.235987756"/>
+  </joint>
+  <link name="Link5">
+    <inertial>
+      <origin xyz="0.000648917466478447 0.00626777885182506 0.0122029948047575" rpy="0 0 0"/>
+      <mass value="0.878443488394508"/>
+      <inertia ixx="0.00181821581835457" ixy="-1.95073051779308E-09" ixz="9.52858069046993E-09" iyy="0.00167592766513391" iyz="-8.34205010858599E-05" izz="0.000937702429229532"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J5.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J5.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin xyz="-0.00020242 -0.1405 0" rpy="0 -0.0020403 0"/>
+    <parent link="Link4"/>
+    <child link="Link5"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="5.235987756"/>
+  </joint>
+  <link name="Link6">
+    <inertial>
+      <origin xyz="0.000371201074530651 -0.000869028233341895 -0.027716426516981" rpy="0 0 0"/>
+      <mass value="0.256786311852999"/>
+      <inertia ixx="0.000160791498604597" ixy="-5.6538132783411E-09" ixz="-4.21150052030445E-10" iyy="0.000157868451392512" iyz="2.35772985868964E-07" izz="0.000221065859244337"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J6.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/cr12ht/J6.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0.0002783 0 0.1364" rpy="0 0 7.4532E-05"/>
+    <parent link="Link5"/>
+    <child link="Link6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="7.853981634"/>
+  </joint>
+  <gazebo reference="base_link">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link1">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link2">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link3">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link4">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link5">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link6">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position">
+        <param name="min">-2.844886681</param>
+        <param name="max">2.844886681</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint5">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint6">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find cr12ht_moveit)/config/ros2_controllers.yaml</parameters>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+    </plugin>
+  </gazebo>
+</robot>

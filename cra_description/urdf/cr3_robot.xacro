@@ -225,7 +225,7 @@
       lower="-2.7039"
       upper="2.7039"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link
     name="Link4">
@@ -283,7 +283,7 @@
       lower="-6.28"
       upper="6.28"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link
     name="Link5">
@@ -341,7 +341,7 @@
       lower="-6.28"
       upper="6.28"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
   <link
     name="Link6">
@@ -399,7 +399,7 @@
       lower="-6.28"
       upper="6.28"
       effort="300"
-      velocity="3.14" />
+      velocity="3.89" />
   </joint>
     <gazebo reference="base_link">
         <gravity>false</gravity>

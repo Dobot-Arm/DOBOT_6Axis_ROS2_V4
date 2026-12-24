@@ -3,7 +3,9 @@
      Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot
-  name="cr5_robot">  <link
+  name="cr5_robot">
+  <link name="dummy_link" />
+  <link
     name="base_link">
     <inertial>
       <origin
@@ -42,7 +44,15 @@
           filename="package://dobot_rviz/meshes/cr5/base_link.STL" />
       </geometry>
     </collision>
-  </link>  <link
+  </link>
+
+
+  <joint name="dummy_joint" type="fixed">
+      <parent link="dummy_link" />
+      <child  link="base_link" />
+    </joint>
+
+  <link
     name="Link1">
     <inertial>
       <origin
@@ -97,8 +107,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.14" />
   </joint>
   <link
     name="Link2">
@@ -155,8 +165,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.14" />
   </joint>
   <link
     name="Link3">
@@ -213,8 +223,8 @@
     <limit
       lower="-2.792"
       upper="2.792"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
   <link
     name="Link4">
@@ -271,8 +281,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
   <link
     name="Link5">
@@ -329,8 +339,8 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
   <link
     name="Link6">
@@ -387,7 +397,7 @@
     <limit
       lower="-6.28"
       upper="6.28"
-      effort="0"
-      velocity="0.5236" />
+      effort="100"
+      velocity="3.89" />
   </joint>
 </robot>

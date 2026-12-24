@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="pulsa7_robot">
+  <link name="world"/>
+  <joint name="world_joint" type="fixed">
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="dummy_link"/>
+  </joint>
+  <link name="dummy_link"/>
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy_link"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0394116273311145 2.64721706712142E-06 0.10650619964397" rpy="0 0 0"/>
+      <mass value="6.82891923165562"/>
+      <inertia ixx="0.038122736348182" ixy="-6.42012095388229E-07" ixz="0.00136734190475172" iyy="0.0593967948284668" iyz="-1.27020970742004E-06" izz="0.0438776365713079"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/base_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/base_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link1">
+    <inertial>
+      <origin xyz="-4.36085268022784E-05 0.0110032019775886 -0.00545327750012869" rpy="0 0 0"/>
+      <mass value="5.17226981085502"/>
+      <inertia ixx="0.032956604249016" ixy="-5.67254140395945E-06" ixz="4.87230051569362E-06" iyy="0.0197226609565478" iyz="-0.00112323706422862" izz="0.0284169560149705"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J1.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0 0.325" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="Link1"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-3.141592654" upper="3.141592654" effort="300" velocity="6.806784083"/>
+  </joint>
+  <link name="Link2">
+    <inertial>
+      <origin xyz="0.258032500357879 2.32478818786125E-05 0.166881635885726" rpy="0 0 0"/>
+      <mass value="8.56187907488243"/>
+      <inertia ixx="0.0240361785146175" ixy="1.20949207083519E-05" ixz="-0.00220636303891032" iyy="0.310148797750519" iyz="3.7968934351338E-06" izz="0.306192535892655"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J2.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 -1.5708 0"/>
+    <parent link="Link1"/>
+    <child link="Link2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.879793266" upper="2.879793266" effort="300" velocity="5.759586532"/>
+  </joint>
+  <link name="Link3">
+    <inertial>
+      <origin xyz="0.00021545073988066 -0.0373909796585352 -0.00346126496726858" rpy="0 0 0"/>
+      <mass value="2.29451357285479"/>
+      <inertia ixx="0.00891889747181023" ixy="1.88244509634377E-05" ixz="-8.90980493607947E-07" iyy="0.00455124643585025" iyz="-0.000292224966960654" izz="0.00846618151419917"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J3.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J3.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin xyz="0.48 0 0" rpy="0 0 1.5708"/>
+    <parent link="Link2"/>
+    <child link="Link3"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.792526803" upper="2.792526803" effort="300" velocity="6.021385919"/>
+  </joint>
+  <link name="Link4">
+    <inertial>
+      <origin xyz="0.000981338969344571 0.00351624920298113 -0.119197123811057" rpy="0 0 0"/>
+      <mass value="2.78493280096385"/>
+      <inertia ixx="0.0278644572241241" ixy="9.71425351158047E-06" ixz="0.000189728070162232" iyy="0.0276785020866101" iyz="-0.00119707761193554" izz="0.00389560227462267"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J4.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J4.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin xyz="0 -0.43 0" rpy="1.5708 0 0"/>
+    <parent link="Link3"/>
+    <child link="Link4"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-3.490658504" upper="3.490658504" effort="300" velocity="9.337511498"/>
+  </joint>
+  <link name="Link5">
+    <inertial>
+      <origin xyz="-9.99606604439181E-06 0.01435701265048 -0.0016956463266266" rpy="0 0 0"/>
+      <mass value="1.52671858013373"/>
+      <inertia ixx="0.00505982733555657" ixy="-2.48786807045619E-07" ixz="-1.40938058597448E-07" iyy="0.00223034508221881" iyz="-0.000220216953582487" izz="0.00457763730622846"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J5.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J5.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0 0.125 0" rpy="-1.5708 0 0"/>
+    <parent link="Link4"/>
+    <child link="Link5"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="8.639379797"/>
+  </joint>
+  <link name="Link6">
+    <inertial>
+      <origin xyz="6.48312637743684E-05 -9.14597661216821E-08 -0.0297579046925933" rpy="0 0 0"/>
+      <mass value="0.320247705653842"/>
+      <inertia ixx="0.000238190627111559" ixy="7.51966026595867E-10" ixz="-2.77930200596936E-07" iyy="0.000239818034579916" iyz="-6.52516545962027E-10" izz="0.000333133528436744"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J6.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find cra_description)/meshes/pulsa7/J6.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0 -0.13 0" rpy="1.5708 0 0"/>
+    <parent link="Link5"/>
+    <child link="Link6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.283185307" upper="6.283185307" effort="300" velocity="13.78810109"/>
+  </joint>
+  <gazebo reference="base_link">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link1">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link2">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link3">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link4">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link5">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <gazebo reference="Link6">
+    <gravity>false</gravity>
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position">
+        <param name="min">-3.141592654</param>
+        <param name="max">3.141592654</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position">
+        <param name="min">-2.879793266</param>
+        <param name="max">2.879793266</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position">
+        <param name="min">-2.792526803</param>
+        <param name="max">2.792526803</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position">
+        <param name="min">-3.490658504</param>
+        <param name="max">3.490658504</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint5">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint6">
+      <command_interface name="position">
+        <param name="min">-6.283185307</param>
+        <param name="max">6.283185307</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find pulsa7_moveit)/config/ros2_controllers.yaml</parameters>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+    </plugin>
+  </gazebo>
+</robot>

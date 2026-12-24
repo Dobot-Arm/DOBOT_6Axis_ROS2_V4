@@ -1,0 +1,21 @@
+# MoveIt uses this configuration for controller management
+# Default controller: cr6al_group_controller (ros2_control, used in demo/simulation)
+# For hardware mode, the dobot_moveit custom launch overrides this with action_move_server
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - cr6al_group_controller
+
+  cr6al_group_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
