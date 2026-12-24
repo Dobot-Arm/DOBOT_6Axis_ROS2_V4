@@ -40,7 +40,10 @@ class JointStateRelay(Node):
         with open(path, 'r') as f:
             dom = minidom.parseString(f.read())
         joints = []
-        for el in dom.getElementsByTagName('joint'):
+        # Nested joint elements in transmissions and ros2_control are references.
+        for el in dom.documentElement.childNodes:
+            if el.nodeType != el.ELEMENT_NODE or el.tagName != 'joint':
+                continue
             jtype = el.getAttribute('type')
             if jtype in ('fixed', 'floating', 'planar'):
                 continue
