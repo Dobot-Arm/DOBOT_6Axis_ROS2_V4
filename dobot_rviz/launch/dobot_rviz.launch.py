@@ -1,8 +1,8 @@
 from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 import os
 
@@ -26,7 +26,18 @@ def generate_launch_description():
         name='live_hardware', default_value='false', choices=['true', 'false'],
         description='Set to true when connecting to a real robot via dobot_bringup')
 
-    with open(default_model_path, 'r') as f:
+    return LaunchDescription([
+        gui_arg,
+        model_arg,
+        rviz_arg,
+        robot_arg,
+        OpaqueFunction(function=launch_setup),
+    ])
+
+
+def launch_setup(context):
+    model_path = LaunchConfiguration('model').perform(context)
+    with open(model_path, 'r', encoding='utf-8') as f:
         robot_description_content = f.read()
 
     robot_state_publisher_node = Node(
@@ -41,7 +52,7 @@ def generate_launch_description():
         package='dobot_rviz',
         executable='joint_state_relay.py',
         condition=UnlessCondition(LaunchConfiguration('live_hardware')),
-        arguments=[default_model_path]
+        arguments=[model_path]
     )
 
     # Real robot mode: adds --robot flag, subscribes to /joint_states_robot directly
@@ -50,7 +61,7 @@ def generate_launch_description():
         executable='joint_state_relay.py',
         name='joint_state_relay',
         condition=IfCondition(LaunchConfiguration('live_hardware')),
-        arguments=[default_model_path, '--robot']
+        arguments=[model_path, '--robot']
     )
 
     joint_state_publisher_gui_node = Node(
@@ -67,14 +78,10 @@ def generate_launch_description():
         arguments=['-d', LaunchConfiguration('rvizconfig')],
     )
 
-    return LaunchDescription([
-        gui_arg,
-        model_arg,
-        rviz_arg,
-        robot_arg,
+    return [
         robot_state_publisher_node,
         joint_state_relay_node,
         joint_state_relay_robot_node,
         joint_state_publisher_gui_node,
         rviz_node
-    ])
+    ]
